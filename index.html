@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Daily Quote</title>
+  <title>Psalms 91 Quote</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: url('background.jpg') no-repeat center center fixed;
+      background: url('background.png') no-repeat center center fixed;
       background-size: cover;
       display: flex;
       align-items: center;
@@ -54,7 +54,7 @@
 </head>
 <body>
   <div class="box">
-    <h2>Today's Encouragement</h2>
+    <h2>Today's verse of protection</h2>
     <p id="quote">Loading...</p>
     <div class="ref" id="author"></div>
     <div class="error" id="error"></div>
@@ -67,6 +67,7 @@
       const errEl = document.getElementById("error");
 
       try {
+        // Load from the new quotes.json file (same structure, new content)
         const res = await fetch("quotes.json");
         if (!res.ok) throw new Error("File not found");
         
@@ -74,8 +75,8 @@
         const randomIndex = Math.floor(Math.random() * quotes.length);
         const q = quotes[randomIndex];
 
-        quoteEl.textContent = q.quote;
-        authorEl.textContent = "— " + q.author;
+        quoteEl.textContent = q.quote || "";
+        authorEl.textContent = q.author ? "— " + q.author : "";
       } catch (e) {
         quoteEl.textContent = "⚠️ Unable to load quotes.";
         authorEl.textContent = "";
